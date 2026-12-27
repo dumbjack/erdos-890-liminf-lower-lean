@@ -1,0 +1,91 @@
+version: v0.4
+project:
+  name: Erdős Problem 890 — Erdős–Selfridge Lower Bound on Consecutive Distinct Prime Factors
+  description: Lean 4 formalization by Gemini Neon of Erdos890.erdos_890.variants.liminf_lower_bound
+    from google-deepmind/formal-conjectures, proving the Erdős–Selfridge (1967) lower bound
+    liminf_{n -> infty} sum_{0 <= i < k} omega(n + i) >= k + pi(k) - 1 for all k via a
+    self-contained proof of Thue's theorem for cubic equations b*y^3 - a*x^3 = d (using explicit
+    Padé approximants to (1 - z)^(1/3)), Pólya's (1918) theorem on unbounded gaps between
+    B-smooth integers, and prime-counting over k consecutive integers.
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11N25
+  - 11D25
+  - 11J68
+sources:
+- title: Some problems on the prime factors of consecutive integers
+  authors:
+  - Paul Erdős
+  - John L. Selfridge
+  location: Illinois J. Math. 11 (1967), 428–430 ([ErSe67])
+  type: paper
+  relationship: formalizes
+  note: Establishes liminf_{n -> infty} sum_{0 <= i < k} omega(n + i) >= k + pi(k) - 1 for
+    every k from Pólya's theorem on smooth-number gaps.
+- title: Zur arithmetischen Untersuchung der Polynome
+  authors:
+  - George Pólya
+  location: Math. Z. 1 (1918), 143–148
+  type: paper
+  relationship: formalizes
+  note: Proves that the gaps between B-smooth integers tend to infinity, derived here from
+    finiteness of solutions to cubic Thue equations b*y^3 - a*x^3 = d.
+- title: Über Annäherungswerte algebraischer Zahlen
+  authors:
+  - Axel Thue
+  location: J. Reine Angew. Math. 135 (1909), 284–305
+  type: paper
+  relationship: formalizes
+  note: Proves finiteness of integer solutions to Thue equations; here we formalize the cubic
+    case b*y^3 - a*x^3 = d via explicit Padé approximants to (1 - z)^(1/3) (Thue–Siegel–Baker
+    hypergeometric method).
+- title: google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/890.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/ErdosProblems/890.lean
+  type: other
+  relationship: adapts
+  note: 'Source of the target statement: Erdos890.erdos_890.variants.liminf_lower_bound.'
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/ErdosProblems/890.lean
+  relationship: adapts
+  note: Adapted Erdos890.erdos_890.variants.liminf_lower_bound.
+status:
+  scope: Lean 4 formalization by Gemini Neon of Erdos890.erdos_890.variants.liminf_lower_bound
+    from google-deepmind/formal-conjectures.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+build:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build Challenge Solution
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development, debugging, and verification
+    tool_setup: Lean 4.36.0 with Mathlib, Lake, standalone lean -o re-compilation,
+      axiom checks, and pp.all statement parity checks.
+  notes: Formalized by Gemini Neon under the direction of 洪浩淼 (Hong Haomiao, @dumbjack),
+    who maintains this repository. No independent human review of the proof is claimed.
+review:
+  status: agent-reviewed
+  notes: Independent Lean 4.36.0 re-compilation (lake env lean -o and lake build Challenge
+    Solution), axiom checks, and pp.all target type parity checks passed. No independent
+    human review is claimed.
+alignment:
+  namespace: Erdos890
+  statements:
+  - name: erdos_890.variants.liminf_lower_bound
+    status: exact
+    note: Target declaration checked against FormalConjectures/ErdosProblems/890.lean.
